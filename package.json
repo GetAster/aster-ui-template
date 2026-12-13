@@ -7,14 +7,15 @@
     "dev": "bun --hot serve.ts",
     "build": "bun build.ts",
     "typecheck": "tsc --noEmit",
+    "types": "aster-model types src/metadata.json",
     "lint": "aster-lint src index.html"
   },
   "dependencies": {
-    "@getaster/data": "^0.4.59",
-    "@getaster/elements": "^0.4.59"
+    "@getaster/data": "^0.6.0",
+    "@getaster/elements": "^0.6.0"
   },
   "devDependencies": {
-    "@getaster/mock": "^0.4.59",
+    "@getaster/mock": "^0.6.0",
     "@types/bun": "^1.2.15",
     "typescript": "^5.9.3"
   }

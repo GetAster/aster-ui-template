@@ -24,6 +24,7 @@ mock engine at `/odata_mock.wasm`, and reloads on changes.
 bun run build      # static bundle in dist/
 bun run typecheck  # TypeScript, strict
 bun run lint       # aster-lint: Aster elements and theme tokens, not hand-made controls
+bun run types      # entity interfaces from src/metadata.json, once you have pulled it
 ```
 
 ## Working with a coding agent
@@ -43,6 +44,16 @@ If the install skipped lifecycle scripts, run `bunx aster-skill` or
 After `bun run build`, serve `dist/` with `/odata_mock.wasm` beside
 `index.html`; `build.ts` copies the engine there from the installed package.
 Delete the mock and the WASM file when the application talks to a real service.
+
+## Keep the mock's model in step with a service
+
+Set `ASTER_ODATA_URL` to a service root and `bun run dev` also runs
+`aster-model pull --watch`, which keeps `src/metadata.json` current from that
+service's `$metadata` and regenerates `src/aster-model.d.ts`, the TypeScript
+interfaces for its entity types (`bun run types` does that step alone). Set `ASTER_ODATA_HEADERS` (one `Name: value` per line)
+for a protected service. Import the file in `src/mock.ts` as the
+[getting-started guide](https://ui.getaster.now/docs/guide/getting-started.html#use-web-data-metadata-in-the-mock)
+shows. With the variable unset, nothing changes and the mock uses `src/mock.ts`.
 
 ## What is in the template
 
@@ -102,16 +113,14 @@ If you want to keep working offline against the same model, see
 
 There is nothing to unwrap. Copy this directory into your application, remove
 `node_modules/`, `dist/` and any repository remote you do not want, rename the
-`package.json`, and keep the files you use. The template pins the 0.4 release
-line from 0.4.59 (`^0.4.59`, the first release with `aster-skill`); `bun update
+`package.json`, and keep the files you use. The template pins the 0.6 release
+line (`^0.6.0`); `bun update
 @getaster/data @getaster/elements @getaster/mock` moves within it, and reinstalls
 the matching skill. Read the release notes before moving to a new minor line.
 
-All four packages, `@getaster/data`, `@getaster/elements`,
-`@getaster/elements-preview` and `@getaster/mock`, are released together at one
-version and pin each other exactly; keep them at the same version. The template
-leaves out the experimental `@getaster/elements-preview`; add it at the same
-version when you need it.
+Keep the template's `@getaster/data`, `@getaster/elements` and `@getaster/mock`
+packages at the same release version. Add the experimental
+`@getaster/elements-preview` at that version when you need it.
 
 A dependency cooldown (in your package manager or a guard such as PMG) delays
 new versions for several days, so installs resolve the previous release for a
